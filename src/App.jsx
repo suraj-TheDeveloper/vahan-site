@@ -17,7 +17,7 @@ function App() {
       <div>
         <div className="top-header-box">
           <div className="top-header-left">
-            <marquee className="header-marquee">
+            <marquee className="header-marquee" style={{ fontSize: fontSize }}>
               {t("securityMessage")}
             </marquee>
           </div>
@@ -32,7 +32,7 @@ function App() {
                 Language
               </button>
 
-              <ul className="dropdown-menu">
+              <ul className="dropdown-menu" style={{ fontSize: fontSize }}>
                 <li>
                   <button className="dropdown-item" onClick={() => changeLanguage("en")}>
                     English
@@ -78,11 +78,11 @@ function App() {
             />
 
             <div class="inline-section responsive-header">
-              <span class="govt-india">
+              <span class="govt-india" style={{ fontSize: fontSize }}>
                 {t("government")}
               </span>
 
-              <span class="slogan-name">
+              <span class="slogan-name" style={{ fontSize: fontSize }}>
                 {t("ministry")}
               </span>
             </div>
@@ -108,16 +108,16 @@ function App() {
               <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="navbarSupportedContent">
-              <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+              <ul class="navbar-nav me-auto mb-2 mb-lg-0" style={{ fontSize: fontSize }}>
                 <li class="nav-item"><a href="#" class="nav-link">{t("knowPayment")}</a></li>
                 <li class="nav-item"><a href="#" class="nav-link">{t("transactionStatus")}</a></li>
                 <li class="nav-item"><a href="#" class="nav-link">{t("verifyReceipt")}</a></li>
                 <li class="nav-item"><a href="#" class="nav-link">{t("feedbackComplaint")}</a></li>
                 <li class="nav-item dropdown">
-                  <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                  <a class="nav-link dropdown-toggle" style={{ fontSize: fontSize }} href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                     {t("applyRegistration")}
                   </a>
-                  <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                  <ul class="dropdown-menu" style={{ fontSize: fontSize }} aria-labelledby="navbarDropdown">
                     <li><a class="dropdown-item" href="#">{t("nocIssuedVehicle")}</a></li>
                     <li><a class="dropdown-item" href="#">{t("temporaryRegisteredVehicle")}</a></li>
                   </ul>
@@ -125,10 +125,10 @@ function App() {
               </ul>
               <ul class="navbar-nav">
                 <li class="nav-item dropdown">
-                  <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                  <a class="nav-link dropdown-toggle" style={{ fontSize: fontSize }} href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                     {t("administrativeUsers")}
                   </a>
-                  <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                  <ul class="dropdown-menu" style={{ fontSize: fontSize }} aria-labelledby="navbarDropdown">
                     <li><a class="dropdown-item" href="#">{t("appointmentLogin")}</a></li>
                     <li><a class="dropdown-item" href="#">{t("helpDeskLogin")}</a></li>
                     <li><a class="dropdown-item" href="#">{t("rtoLoginConfiguration")}</a></li>
@@ -146,10 +146,10 @@ function App() {
                 <div class="card-body">
                   <div class="row mb-3">
                     <div class="col">
-                      {t("vehicleRegistrationNo")}
+                      <p style={{ fontSize: fontSize }}>{t("vehicleRegistrationNo")}</p>
                     </div>
                     <div class="col">
-                      {t("registeringAuthority")}
+                      <p style={{ fontSize: fontSize }}>{t("registeringAuthority")}</p>
                     </div>
                   </div>
                   <div class="mb-3">
@@ -202,19 +202,19 @@ function App() {
             </div>
             <div className="col">
               <div className="footer-content">
-                <p className="footer-version">
+                <p className="footer-version" style={{ fontSize: fontSize }}>
                   {t("footerVersion")}
                 </p>
 
-                <p className="footer-browser">
+                <p className="footer-browser" style={{ fontSize: fontSize }}>
                   {t("bestViewed")}
                 </p>
 
-                <p className="footer-ministry">
+                <p className="footer-ministry" style={{ fontSize: fontSize }}>
                   {t("footerMinistry")}
                 </p>
 
-                <p className="footer-govt">
+                <p className="footer-govt" style={{ fontSize: fontSize }}>
                   {t("footerGovernment")}
                 </p>
               </div>
