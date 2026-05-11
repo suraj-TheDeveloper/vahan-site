@@ -1,45 +1,74 @@
 import { useState } from 'react'
 import './App.css'
 import 'bootstrap/dist/css/bootstrap.min.css';
+import 'bootstrap/dist/js/bootstrap.bundle.min';
+import { useTranslation } from "react-i18next";
 
 function App() {
   const [fontSize, setFontSize] = useState('16px');
+  const { t, i18n } = useTranslation();
+
+  const changeLanguage = (lang) => {
+    i18n.changeLanguage(lang);
+  };
 
   return (
     <>
       <div>
-        <nav class="navbar navbar-expand-lg navbar-light bg-light">
-          <div class="container-fluid">
-            <div>
-              <marquee style={{ color: 'red', fontWeight: "700 !important", fontSize: fontSize }}>F5 , CTRL+F5 and Right-Click are disabled on service pages due to security/technical reasons. If unable to view page properly, clear your cookies/browser history and then try again.</marquee>
-            </div>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-              <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarNav">
-              <ul class="navbar-nav">
-                <li class="nav-item dropdown">
-                  <a class="nav-link dropdown-toggle" style={{ fontSize: fontSize }} href="#" id="navbarDropdownMenuLink" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                    Language
-                  </a>
-                  <ul class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
-                    <li><a class="dropdown-item" style={{ fontSize: fontSize }} href="#">Englist</a></li>
-                    <li><a class="dropdown-item" style={{ fontSize: fontSize }} href="#">Hindi</a></li>
-                  </ul>
+        <div className="top-header-box">
+          <div className="top-header-left">
+            <marquee className="header-marquee">
+              {t("securityMessage")}
+            </marquee>
+          </div>
+
+          <div className="top-header-right">
+            <div className="language-dropdown dropdown">
+              <button
+                className="btn dropdown-toggle language-btn"
+                type="button"
+                data-bs-toggle="dropdown"
+              >
+                Language
+              </button>
+
+              <ul className="dropdown-menu">
+                <li>
+                  <button className="dropdown-item" onClick={() => changeLanguage("en")}>
+                    English
+                  </button>
                 </li>
-                <li class="nav-item">
-                  <a class="nav-link" onClick={() => setFontSize('18px')} href="#">A+</a>
-                </li>
-                <li class="nav-item">
-                  <a class="nav-link" onClick={() => setFontSize('16px')} href="#">A</a>
-                </li>
-                <li class="nav-item">
-                  <a class="nav-link" onClick={() => setFontSize('14px')} href="#">A-</a>
+
+                <li>
+                  <button className="dropdown-item" onClick={() => changeLanguage("hi")}>
+                    Hindi
+                  </button>
                 </li>
               </ul>
             </div>
+
+            <button
+              className="font-btn"
+              onClick={() => setFontSize("18px")}
+            >
+              A+
+            </button>
+
+            <button
+              className="font-btn"
+              onClick={() => setFontSize("16px")}
+            >
+              A
+            </button>
+
+            <button
+              className="font-btn"
+              onClick={() => setFontSize("14px")}
+            >
+              A-
+            </button>
           </div>
-        </nav>
+        </div>
         <div class="header-box">
           <div class="header-left">
             <img
@@ -50,11 +79,11 @@ function App() {
 
             <div class="inline-section responsive-header">
               <span class="govt-india">
-                Government of India
+                {t("government")}
               </span>
 
               <span class="slogan-name">
-                Ministry of Road Transport and Highways
+                {t("ministry")}
               </span>
             </div>
           </div>
@@ -73,6 +102,128 @@ function App() {
             />
           </div>
         </div>
+        <nav class="navbar navbar-expand-lg navbar-light bg-light">
+          <div class="container-fluid">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+              <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+              <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item"><a href="#" class="nav-link">{t("knowPayment")}</a></li>
+                <li class="nav-item"><a href="#" class="nav-link">{t("transactionStatus")}</a></li>
+                <li class="nav-item"><a href="#" class="nav-link">{t("verifyReceipt")}</a></li>
+                <li class="nav-item"><a href="#" class="nav-link">{t("feedbackComplaint")}</a></li>
+                <li class="nav-item dropdown">
+                  <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                    {t("applyRegistration")}
+                  </a>
+                  <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                    <li><a class="dropdown-item" href="#">{t("nocIssuedVehicle")}</a></li>
+                    <li><a class="dropdown-item" href="#">{t("temporaryRegisteredVehicle")}</a></li>
+                  </ul>
+                </li>
+              </ul>
+              <ul class="navbar-nav">
+                <li class="nav-item dropdown">
+                  <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                    {t("administrativeUsers")}
+                  </a>
+                  <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                    <li><a class="dropdown-item" href="#">{t("appointmentLogin")}</a></li>
+                    <li><a class="dropdown-item" href="#">{t("helpDeskLogin")}</a></li>
+                    <li><a class="dropdown-item" href="#">{t("rtoLoginConfiguration")}</a></li>
+                  </ul>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </nav>
+        <div class="container-fluid">
+          <div class="row">
+            <div class="col">
+              <div class="card" style={{width: "18rem;", fontSize: fontSize}}>
+                <p>{t("chooseServiceOption")}</p>
+                <div class="card-body">
+                  <div class="row mb-3">
+                    <div class="col">
+                      {t("vehicleRegistrationNo")}
+                    </div>
+                    <div class="col">
+                      {t("registeringAuthority")}
+                    </div>
+                  </div>
+                  <div class="mb-3">
+                    <input type="email" class="form-control" id="exampleFormControlInput1" placeholder="name@example.com" />
+                  </div>
+                  <div class="mb-3">
+                    <select class="form-select" aria-label="Default select example" disabled>
+                      <option selected>{t("selectState")}</option>
+                      <option value="1">One</option>
+                      <option value="2">Two</option>
+                      <option value="3">Three</option>
+                    </select>
+                  </div>
+                  <div class="mb-3">
+                    <select class="form-select" aria-label="Default select example" disabled>
+                      <option selected>{t("selectRTO")}</option>
+                      <option value="1">One</option>
+                      <option value="2">Two</option>
+                      <option value="3">Three</option>
+                    </select>
+                  </div>
+                  <div class="form-check mb-3">
+                    <input class="form-check-input" type="checkbox" value="" id="flexCheckDefault" />
+                    <label class="form-check-label" for="flexCheckDefault">
+                      {t("acceptPolicy")}
+                    </label>
+                  </div>
+                  <button class="btn btn-primary" type="submit">{t("proceed")}</button>
+                </div>
+              </div>
+            </div>
+            <div class="col">
+              <div class="card" style={{width: "18rem;", fontSize: fontSize}}>
+                <img src="../public/mobile-number-by-citizens.jpg" class="img-fluid" alt="..." />
+              </div>
+            </div>
+            <div class="col">
+              <div class="card" style={{width: "18rem;", fontSize: fontSize}}>
+                <div class="card-body">
+                  <img src="https://vahan.parivahan.gov.in/vahanservice/vahan/javax.faces.resource/India_map_new.png?ln=images" class="img-fluid" alt="..." />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <footer className="footer-box">
+          <div className="row">
+            <div className="col">
+              <img src="https://vahan.parivahan.gov.in/vahanservice/vahan/javax.faces.resource/nic-logo.png?ln=images" class="img-fluid" alt="..." />
+            </div>
+            <div className="col">
+              <div className="footer-content">
+                <p className="footer-version">
+                  {t("footerVersion")}
+                </p>
+
+                <p className="footer-browser">
+                  {t("bestViewed")}
+                </p>
+
+                <p className="footer-ministry">
+                  {t("footerMinistry")}
+                </p>
+
+                <p className="footer-govt">
+                  {t("footerGovernment")}
+                </p>
+              </div>
+            </div>
+            <div className="col">
+
+            </div>
+          </div>
+        </footer>
       </div>
     </>
   )

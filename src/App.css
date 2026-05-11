@@ -264,3 +264,117 @@
 
   z-index: 2;
 }
+
+.top-header-box {
+  width: 100%;
+  height: 42px;
+
+  background: #f5f5f5;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 0 20px;
+
+  border-bottom: 1px solid #dcdcdc;
+
+  box-sizing: border-box;
+}
+
+.top-header-left {
+  flex: 1;
+  overflow: hidden;
+}
+
+.header-marquee {
+  color: red;
+  font-weight: 700;
+  font-size: var(--app-font-size);
+}
+
+.top-header-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  margin-left: 20px;
+}
+
+.language-btn {
+  border: none !important;
+  background: transparent !important;
+
+  font-size: var(--app-font-size);
+  font-weight: 500;
+}
+
+.font-btn {
+  border: none;
+  background: transparent;
+
+  font-size: 16px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  padding: 4px 6px;
+}
+
+.font-btn:hover {
+  color: #037188;
+}
+
+.button-box {
+  width: 100%;
+  height: 42px;
+
+  background: #f5f5f5;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 0 20px;
+
+  border-bottom: 1px solid #dcdcdc;
+
+  box-sizing: border-box;
+}
+
+.footer-box {
+  width: 100%;
+
+  background: #037188;
+
+  color: white;
+
+  padding: 18px 20px;
+
+  text-align: center;
+
+  box-sizing: border-box;
+
+  margin-top: 30px;
+}
+
+.footer-content p {
+  margin: 6px 0;
+
+  font-size: var(--app-font-size);
+
+  line-height: 1.5;
+}
+
+.footer-version {
+  font-weight: 600;
+}
+
+.footer-browser {
+  font-size: 14px;
+}
+
+.footer-ministry,
+.footer-govt {
+  font-weight: 500;
+}
