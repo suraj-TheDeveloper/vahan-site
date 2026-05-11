@@ -146,10 +146,10 @@ function App() {
                 <div class="card-body">
                   <div class="row mb-3">
                     <div class="col">
-                      <p style={{ fontSize: fontSize }}>{t("vehicleRegistrationNo")}</p>
+                      <p style={{ fontSize: fontSize, cursor: 'pointer' }}>{t("vehicleRegistrationNo")}</p>
                     </div>
                     <div class="col">
-                      <p style={{ fontSize: fontSize }}>{t("registeringAuthority")}</p>
+                      <p style={{ fontSize: fontSize, cursor: 'pointer' }}>{t("registeringAuthority")}</p>
                     </div>
                   </div>
                   <div class="mb-3">
@@ -183,7 +183,7 @@ function App() {
             </div>
             <div class="col">
               <div class="card" style={{width: "18rem;", fontSize: fontSize}}>
-                <img src="../public/mobile-number-by-citizens.jpg" class="img-fluid" alt="..." />
+                <img src="https://vahan.parivahan.gov.in/vahanservice/vahan/javax.faces.resource/mobile-number-by-citizens.jpg?ln=images" class="img-fluid" alt="..." />
               </div>
             </div>
             <div class="col">
